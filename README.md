@@ -2,6 +2,8 @@
 
 # MartLLM
 
+English · [简体中文](README.zh-CN.md)
+
 *Formerly UberLLM: same service, same accounts and API keys. The old uberllm.dev addresses keep working.*
 
 [MartLLM](https://martllm.com) is an API marketplace for AI models: chat,
