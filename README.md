@@ -2,6 +2,8 @@
 
 # MartLLM
 
+[![Listed on MCP ServerList](https://mcp-serverlist.com/api/badge/martllm)](https://mcp-serverlist.com/mcp/martllm)
+
 English · [简体中文](README.zh-CN.md)
 
 *Formerly UberLLM: same service, same accounts and API keys. The old uberllm.dev addresses keep working.*
