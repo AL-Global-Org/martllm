@@ -4,6 +4,8 @@
 
 [![Listed on MCP ServerList](https://mcp-serverlist.com/api/badge/martllm)](https://mcp-serverlist.com/mcp/martllm)
 
+[![Protodex Verified](https://img.shields.io/badge/Protodex-Verified_MCP-2DD9E0?style=flat-square&logo=github)](https://protodex.io/servers/al-global-org-martllm.html)
+
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=MartLLM&config=%7B%22url%22%3A%22https%3A//api.martllm.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20%24%7BMARTLLM_API_KEY%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 English · [简体中文](README.zh-CN.md)
