@@ -6,7 +6,7 @@
   "version": "1.0.0",
   "websiteUrl": "https://martllm.com",
   "repository": {
-    "url": "https://github.com/al-global-tech/martllm",
+    "url": "https://github.com/AL-Global-Org/martllm",
     "source": "github"
   },
   "icons": [
@@ -38,6 +38,10 @@
           }
         }
       ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.martllm.com/mcp/public"
     }
   ]
 }
