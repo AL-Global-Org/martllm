@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.martllm/mcp",
+  "description": "Make videos, pictures and text from Claude or any agent. Sign in, no key. 600+ models, one balance.",
   "title": "MartLLM",
-  "description": "One API key for every AI model, usually below list price.",
-  "version": "1.0.0",
-  "websiteUrl": "https://martllm.com",
   "repository": {
     "url": "https://github.com/AL-Global-Org/martllm",
     "source": "github"
   },
+  "version": "1.2.0",
+  "websiteUrl": "https://martllm.com",
   "icons": [
     {
       "src": "https://martllm.com/favicon.svg",
@@ -21,10 +21,13 @@
   "remotes": [
     {
       "type": "streamable-http",
+      "url": "https://api.martllm.com/mcp/connect"
+    },
+    {
+      "type": "streamable-http",
       "url": "https://api.martllm.com/mcp",
       "headers": [
         {
-          "name": "Authorization",
           "description": "Your MartLLM API key, sent as a Bearer token. Create one at https://martllm.com/dashboard/keys",
           "isRequired": true,
           "value": "Bearer {api_key}",
@@ -35,7 +38,8 @@
               "isSecret": true,
               "placeholder": "ull_..."
             }
-          }
+          },
+          "name": "Authorization"
         }
       ]
     },
