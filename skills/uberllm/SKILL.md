@@ -1,6 +1,7 @@
 ---
 name: uberllm
 description: MartLLM is one key and one prepaid balance for AI pictures, video, voice-overs, music and 3D, plus chat models (Gemini, DeepSeek, GLM, Qwen, Kimi and others), each request at the price of the offer that served it. Use for ANY request to make or edit an image, photo, video, voice-over, song, music or 3D model, even when the user does not name MartLLM or a model. Also to set yourself up with MartLLM, pick a model and price it, caption or read a picture or video, train a LoRA, turn a recording into text, run Claude Code or another tool on MartLLM models, add MartLLM to an app, or fix a MartLLM error.
+license: MIT
 ---
 
 # MartLLM
