@@ -59,7 +59,7 @@ HTML:
 ```
 
 - Put any model id from <https://martllm.com/models> in both URLs, for example
-  `anthropic/claude-sonnet-5.5`. The badge address is
+  `google/gemini-3.8-flash`. The badge address is
   `https://api.martllm.com/api/v1/public/badge/<model id>.svg` and the link goes
   to `https://martllm.com/models/<model id>` (the `utm_` part only tells us the visit
   came from a badge; you can take it off).

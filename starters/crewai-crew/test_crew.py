@@ -49,7 +49,7 @@ def check_price_tool():
         assert "no model called nobody/no-such-model" in crew.model_price.run(model="nobody/no-such-model")
     # A network failure is an answer for the agent, not the end of the run.
     with price_list(urllib.error.URLError("timed out"))[1]:
-        assert "Could not reach the price list" in crew.model_price.run(model="openai/gpt-5.5")
+        assert "Could not reach the price list" in crew.model_price.run(model="z-ai/glm-5.3")
     print("ok  model_price reads the public price list and survives a network failure")
 
 
@@ -94,7 +94,7 @@ def check_crew_run():
 
 
 def check_live():
-    result = crew.build_crew(crew.make_llm()).kickoff(inputs={"models": "deepseek/deepseek-v4-flash, openai/gpt-5.5"})
+    result = crew.build_crew(crew.make_llm()).kickoff(inputs={"models": "deepseek/deepseek-v4-flash, z-ai/glm-5.3"})
     assert result.raw.strip(), "the crew answered"
     assert result.token_usage.total_tokens > 0
     print("ok  live: the crew answered:", result.raw.strip()[:160])

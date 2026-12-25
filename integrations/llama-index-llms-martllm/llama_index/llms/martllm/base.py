@@ -11,7 +11,7 @@ from llama_index.core.constants import (
 from llama_index.llms.openai_like import OpenAILike
 
 DEFAULT_API_BASE = "https://api.martllm.com/v1"
-DEFAULT_MODEL = "openai/gpt-4.1-mini"
+DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash"
 
 
 class MartLLM(OpenAILike):
@@ -20,7 +20,7 @@ class MartLLM(OpenAILike):
 
     MartLLM is a marketplace where third-party providers serve models behind one
     OpenAI-compatible API. It is not the first-party API of any model maker.
-    Model ids are provider-prefixed (for example ``openai/gpt-4.1-mini``); the
+    Model ids are provider-prefixed (for example ``deepseek/deepseek-v4.1-flash``); the
     full list is at ``GET https://api.martllm.com/v1/models``.
 
     Examples:
@@ -31,7 +31,7 @@ class MartLLM(OpenAILike):
 
         llm = MartLLM(
             api_key="<your-api-key>",  # or set MARTLLM_API_KEY
-            model="openai/gpt-4.1-mini",
+            model="deepseek/deepseek-v4.1-flash",
         )
 
         response = llm.complete("Hello World!")

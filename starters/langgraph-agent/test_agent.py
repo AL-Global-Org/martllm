@@ -46,7 +46,7 @@ def check_price_tool():
     assert "no model called nobody/no-such-model" in missing["error"], missing
     # A network failure is an answer for the model, not the end of the run.
     with price_list(urllib.error.URLError("timed out"))[1]:
-        down = agent.model_price.invoke({"model": "openai/gpt-5.5"})
+        down = agent.model_price.invoke({"model": "z-ai/glm-5.3"})
     assert "Could not reach the price list" in down["error"], down
     print("ok  model_price reads the public price list and survives a network failure")
 

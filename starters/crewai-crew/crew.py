@@ -1,7 +1,7 @@
 """A CrewAI crew on UberLLM: one agent looks up live model prices, a second
 one writes a short buying note from them.
 
-    python crew.py openai/gpt-5.5 anthropic/claude-sonnet-5.5
+    python crew.py z-ai/glm-5.3 google/gemini-3.8-flash
 
 UberLLM speaks the OpenAI wire format, so the model is CrewAI's LLM pointed at
 a custom OpenAI-compatible endpoint: https://docs.crewai.com/en/concepts/llms
@@ -35,7 +35,7 @@ DEFAULT_MODEL = "deepseek/deepseek-v4-flash"  # any chat model that takes tools:
 @tool("model_price")
 def model_price(model: str) -> str:
     """Look up the current price of an AI model on UberLLM, in US dollars (text models: per 1M tokens).
-    Takes the model id as "maker/name", for example "openai/gpt-5.5"."""
+    Takes the model id as "maker/name", for example "z-ai/glm-5.3"."""
     # UberLLM's public price list; no key needed. It is the price the model's
     # page and the README badge show: https://uberllm.dev/docs/price-api
     url = f"{PRICES_URL}?{urllib.parse.urlencode({'model': model})}"
@@ -57,7 +57,7 @@ def make_llm() -> LLM:
     return LLM(
         # "openai/" tells CrewAI to use its OpenAI client; it is taken off again
         # before the request, so UberLLM gets its own id (which may itself start
-        # with "openai/", as in "openai/gpt-5.5").
+        # with "openai/", as in "z-ai/glm-5.3").
         model="openai/" + (os.environ.get("UBERLLM_MODEL") or DEFAULT_MODEL),
         custom_openai=True,
         base_url=BASE_URL,
@@ -97,7 +97,7 @@ def build_crew(llm: LLM) -> Crew:
 def main() -> None:
     if not os.environ.get("UBERLLM_API_KEY"):
         sys.exit("Set UBERLLM_API_KEY first (copy .env.example to .env). Create a key at https://uberllm.dev/dashboard/keys")
-    models = sys.argv[1:] or ["openai/gpt-5.5", "anthropic/claude-sonnet-5.5"]
+    models = sys.argv[1:] or ["z-ai/glm-5.3", "google/gemini-3.8-flash"]
 
     result = build_crew(make_llm()).kickoff(inputs={"models": ", ".join(models)})
     print(result.raw)

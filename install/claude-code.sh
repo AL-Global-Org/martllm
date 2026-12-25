@@ -1,25 +1,25 @@
 #!/bin/sh
-# UberLLM installer for Claude Code — https://uberllm.dev
+# MartLLM installer for Claude Code — https://martllm.com
 #
-# Points Claude Code at the UberLLM gateway. The key is saved to a file only you
+# Points Claude Code at the MartLLM gateway. The key is saved to a file only you
 # can read (~/.uberllm/key…, mode 600) and Claude Code reads it through
 # apiKeyHelper; the settings file gets ANTHROPIC_BASE_URL and that helper.
 # Re-runnable, reversible with --uninstall, and it backs up a settings file
 # before touching it.
 #
-#   curl -fsSL https://uberllm.dev/install/claude-code.sh | sh                  # every project
-#   curl -fsSL https://uberllm.dev/install/claude-code.sh | sh -s -- --project  # this project only
+#   curl -fsSL https://martllm.com/install/claude-code.sh | sh                  # every project
+#   curl -fsSL https://martllm.com/install/claude-code.sh | sh -s -- --project  # this project only
 #
 # Everything lives inside main(), invoked on the last line, so a download that
 # is cut off part-way through executes nothing at all.
 set -eu
 
-ULL_API_BASE='https://api.uberllm.dev'
-ULL_SITE='https://uberllm.dev'
+ULL_API_BASE='https://api.martllm.com'
+ULL_SITE='https://martllm.com'
 ULL_KEY=''
-ULL_MODEL=''
-ULL_HAIKU=''
-ULL_PROFILE='claude-native'
+ULL_MODEL='z-ai/glm-5.2'
+ULL_HAIKU='z-ai/glm-4.7-flash'
+ULL_PROFILE='glm'
 
 ACTION=install
 ASSUME_YES=0
@@ -203,10 +203,13 @@ open_browser() {
 device_link() {
   _label=$(hostname 2>/dev/null || echo "this machine")
   _platform=$(uname -s 2>/dev/null || echo unknown)
+  # Run from a Claude Code session (it sets CLAUDECODE=1): the sign-up counts as from Claude Code.
+  _via=""
+  [ -n "${CLAUDECODE:-}" ] && _via=',"via":"claude-code"'
 
   _start=$(curl -fsS -X POST "$ULL_API_BASE/api/v1/cli/link/start" \
     -H 'content-type: application/json' \
-    -d "{\"client_name\":\"$_label\",\"client_platform\":\"$_platform\"}" 2>/dev/null) \
+    -d "{\"client_name\":\"$_label\",\"client_platform\":\"$_platform\"$_via}" 2>/dev/null) \
     || die "Could not reach $ULL_API_BASE. Check your connection and try again."
 
   _code=$(json_get "$_start" link_code)
@@ -215,7 +218,7 @@ device_link() {
   [ -n "$_device" ] || die "The gateway did not return a link code. Try again shortly."
 
   say ""
-  say "  Connect Claude Code to your UberLLM account — open this link, sign in, press Connect:"
+  say "  Connect Claude Code to your MartLLM account — open this link, sign in, press Connect:"
   say ""
   say "    $C_BOLD$_url$C_RESET"
   say ""
@@ -252,7 +255,7 @@ device_link() {
 # ---------------------------------------------------------------- verify ----
 
 verify_key() {
-  _body='{"model":"claude-haiku-4-5","max_tokens":1,"messages":[{"role":"user","content":"."}]}'
+  _body='{"model":"'"$ULL_HAIKU"'","max_tokens":1,"messages":[{"role":"user","content":"."}]}'
   _out=$(curl -fsS -X POST "$ULL_API_BASE/v1/messages" \
     -H "Authorization: Bearer $ULL_KEY" \
     -H 'anthropic-version: 2023-06-01' \
@@ -281,10 +284,8 @@ do_install() {
   info "Writing $C_DIM$_path$C_RESET"
   backup_settings "$_path"
 
-  # Model discovery surfaces the gateway's own Claude builds in /model. The
-  # profile decides whether we pin anything: the native profile deliberately
-  # pins nothing, so Claude Code keeps asking for its own model ids and the
-  # gateway maps them — which is what makes it behave exactly as before.
+  # Every model slot is set: a slot left unset asks for a Claude model, which
+  # MartLLM does not sell.
   # The key is read through apiKeyHelper, so any old plain-text token is removed.
   settings_merge "$_path" \
     ANTHROPIC_BASE_URL "$ULL_API_BASE" \
@@ -294,6 +295,7 @@ do_install() {
     ANTHROPIC_MODEL "$ULL_MODEL" \
     ANTHROPIC_DEFAULT_OPUS_MODEL "$ULL_MODEL" \
     ANTHROPIC_DEFAULT_SONNET_MODEL "$ULL_MODEL" \
+    ANTHROPIC_DEFAULT_FABLE_MODEL "$ULL_MODEL" \
     ANTHROPIC_DEFAULT_HAIKU_MODEL "$ULL_HAIKU" \
     CLAUDE_CODE_SUBAGENT_MODEL "$ULL_MODEL"
 
@@ -324,13 +326,13 @@ do_install() {
 
   say ""
   if [ "$SCOPE" = project ]; then
-    say "  ${C_BOLD}Done.${C_RESET} Restart Claude Code in $PROJECT_DIR — that project now runs on UberLLM; others are unchanged."
+    say "  ${C_BOLD}Done.${C_RESET} Restart Claude Code in $PROJECT_DIR — that project now runs on MartLLM; others are unchanged."
   else
-    say "  ${C_BOLD}Done.${C_RESET} Restart Claude Code (quit it, then run 'claude') — it now runs on UberLLM."
+    say "  ${C_BOLD}Done.${C_RESET} Restart Claude Code (quit it, then run 'claude') — it now runs on MartLLM."
   fi
   say ""
   info "The cost Claude Code shows is its own estimate, not your bill. What you pay is on the dashboard."
-  info "Usage and balance: $C_DIM$ULL_SITE/dashboard/activity$C_RESET"
+  info "Usage and balance: $C_DIM$ULL_SITE/dashboard/logs$C_RESET"
   if [ "$SCOPE" = project ]; then
     info "Undo any time:     $C_DIM""curl -fsSL $ULL_SITE/install/claude-code.sh | sh -s -- --project '$PROJECT_DIR' --uninstall$C_RESET"
   else
@@ -355,6 +357,7 @@ do_uninstall() {
     ANTHROPIC_MODEL "" \
     ANTHROPIC_DEFAULT_OPUS_MODEL "" \
     ANTHROPIC_DEFAULT_SONNET_MODEL "" \
+    ANTHROPIC_DEFAULT_FABLE_MODEL "" \
     ANTHROPIC_DEFAULT_HAIKU_MODEL "" \
     CLAUDE_CODE_SUBAGENT_MODEL "" \
     CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY "" \
@@ -363,7 +366,7 @@ do_uninstall() {
   [ -f "$_keyfile" ] && rm -f "$_keyfile"
 
   say ""
-  ok "Removed the UberLLM settings from $_path"
+  ok "Removed the MartLLM settings from $_path"
   info "Claude Code will use your Anthropic login again on next start."
   info "Revoke the key at $C_DIM$ULL_SITE/dashboard/keys$C_RESET"
   say ""
@@ -371,27 +374,33 @@ do_uninstall() {
 
 do_print() {
   say ""
-  say "  1. Save your ull_ key to $(key_path) and make it private:"
+  say "  1. Save your MartLLM key to $(key_path) and make it private:"
   say "       chmod 600 $(key_path)"
   say "  2. Add this to $(settings_path):"
   say ""
   say "  {"
   say "    \"apiKeyHelper\": \"cat $(key_path)\","
   say "    \"env\": {"
-  say "      \"ANTHROPIC_BASE_URL\": \"$ULL_API_BASE\""
+  say "      \"ANTHROPIC_BASE_URL\": \"$ULL_API_BASE\","
+  say "      \"ANTHROPIC_MODEL\": \"$ULL_MODEL\","
+  say "      \"ANTHROPIC_DEFAULT_OPUS_MODEL\": \"$ULL_MODEL\","
+  say "      \"ANTHROPIC_DEFAULT_SONNET_MODEL\": \"$ULL_MODEL\","
+  say "      \"ANTHROPIC_DEFAULT_FABLE_MODEL\": \"$ULL_MODEL\","
+  say "      \"ANTHROPIC_DEFAULT_HAIKU_MODEL\": \"$ULL_HAIKU\","
+  say "      \"CLAUDE_CODE_SUBAGENT_MODEL\": \"$ULL_MODEL\""
   say "    }"
   say "  }"
   say ""
 }
 
 usage() {
-  say "UberLLM installer for Claude Code"
+  say "MartLLM installer for Claude Code"
   say ""
   say "  --project [DIR]  set up only this project (DIR, default: the current folder),"
   say "                   in DIR/.claude/settings.local.json; other projects are unchanged"
   say "  --uninstall      remove the settings this installer wrote (add --project for a project)"
   say "  --print          show the settings block instead of writing it"
-  say "  --key KEY        use a specific ull_ key and skip browser approval"
+  say "  --key KEY        use a specific MartLLM key and skip browser approval"
   say "  --yes            don't prompt"
   say ""
 }
@@ -415,7 +424,9 @@ main() {
 
   # Allow the key to arrive by environment too, which keeps it out of the
   # process list on a shared machine.
+  # MARTLLM_API_KEY, or the name it had before the rename (UBERLLM_API_KEY).
   [ -n "${UBERLLM_API_KEY:-}" ] && ULL_KEY=$UBERLLM_API_KEY
+  [ -n "${MARTLLM_API_KEY:-}" ] && ULL_KEY=$MARTLLM_API_KEY
 
   if [ "$SCOPE" = project ]; then
     [ -n "$PROJECT_DIR" ] || PROJECT_DIR=$(pwd)
@@ -425,7 +436,7 @@ main() {
   fi
 
   say ""
-  say "  ${C_BOLD}UberLLM${C_RESET} → Claude Code"
+  say "  ${C_BOLD}MartLLM${C_RESET} → Claude Code"
 
   if [ "$ACTION" = print ]; then do_print; exit 0; fi
 

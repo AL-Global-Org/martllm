@@ -45,13 +45,13 @@ test('offline: /api/chat calls the tool, then streams the answer', async () => {
     if (url === 'https://api.uberllm.dev/api/v1/public/prices?model=openai%2Fgpt-5.5') {
       return Response.json({
         updated_at: '2026-01-01T00:00:00Z',
-        models: [{ id: 'openai/gpt-5.5', name: 'GPT-5.5', type: 'text', unit: '1M tokens', input_per_m: 2.85, output_per_m: 17.1 }],
+        models: [{ id: 'z-ai/glm-5.3', name: 'GLM 5.3', type: 'text', unit: '1M tokens', input_per_m: 2.85, output_per_m: 17.1 }],
       });
     }
     calls.push({ url, auth: new Headers(init.headers).get('authorization'), body: JSON.parse(init.body) });
     if (calls.length === 1) {
       return sse([
-        chunk({ role: 'assistant', tool_calls: [{ index: 0, id: 'call_1', type: 'function', function: { name: 'modelPrice', arguments: '{"model":"openai/gpt-5.5"}' } }] }),
+        chunk({ role: 'assistant', tool_calls: [{ index: 0, id: 'call_1', type: 'function', function: { name: 'modelPrice', arguments: '{"model":"z-ai/glm-5.3"}' } }] }),
         chunk({}, 'tool_calls'),
       ]);
     }
@@ -59,7 +59,7 @@ test('offline: /api/chat calls the tool, then streams the answer', async () => {
   }) as typeof fetch;
 
   try {
-    const res = await ask('What does GPT-5.5 cost?');
+    const res = await ask('What does GLM 5.3 cost?');
     assert.equal(res.status, 200);
     const stream = await res.text();
     assert.match(stream, /"type":"tool-output-available"/);
@@ -110,7 +110,7 @@ test('offline: the price tool reads the public price list', async () => {
     assert.match((await run('../../health')).error, /no model called/);
     assert.equal(urls[0], 'https://api.uberllm.dev/api/v1/public/prices?model=..%2F..%2Fhealth');
     answer = () => new Response('<html>bad gateway</html>', { status: 502 });
-    assert.match((await run('openai/gpt-5.5')).error, /Could not reach/);
+    assert.match((await run('z-ai/glm-5.3')).error, /Could not reach/);
     answer = () => Response.json({ models: [{ id: 'a/b', name: 'B', type: 'image', unit: 'image', price: 0.03, list_price: 0.04, discount_pct: 25 }] });
     assert.deepEqual(JSON.parse(JSON.stringify(await run('a/b'))), { id: 'a/b', name: 'B', unit: 'image', price: 0.03, list_price: 0.04, discount_pct: 25 });
   } finally {

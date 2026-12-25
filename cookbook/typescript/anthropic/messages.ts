@@ -9,7 +9,7 @@ const client = new Anthropic({
   baseURL: "https://api.uberllm.dev",
   apiKey: process.env.UBERLLM_API_KEY,
 });
-const model = process.env.UBERLLM_MODEL ?? "anthropic/claude-haiku-4.5";
+const model = process.env.UBERLLM_MODEL ?? "z-ai/glm-5.3-flash";
 
 const msg = await client.messages.create({
   model,

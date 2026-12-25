@@ -10,7 +10,7 @@ from haystack_integrations.components.generators.martllm import MartLLMChatGener
 def test_init_defaults(monkeypatch):
     monkeypatch.setenv("MARTLLM_API_KEY", "test-key")
     gen = MartLLMChatGenerator()
-    assert gen.model == "openai/gpt-4.1-mini"
+    assert gen.model == "deepseek/deepseek-v4.1-flash"
     assert gen.api_base_url == "https://api.martllm.com/v1"
     assert gen.api_key == Secret.from_env_var("MARTLLM_API_KEY")
     assert gen.tools_strict is False
@@ -28,7 +28,7 @@ def test_missing_key_fails(monkeypatch):
 
 def test_round_trips_in_a_pipeline(monkeypatch):
     monkeypatch.setenv("MARTLLM_API_KEY", "test-key")
-    gen = MartLLMChatGenerator(model="anthropic/claude-haiku-4.5", generation_kwargs={"max_tokens": 8}, timeout=10)
+    gen = MartLLMChatGenerator(model="z-ai/glm-5.3-flash", generation_kwargs={"max_tokens": 8}, timeout=10)
     data = gen.to_dict()
     assert data["type"].endswith("MartLLMChatGenerator")
     assert "api_base_url" not in data["init_parameters"]
@@ -38,7 +38,7 @@ def test_round_trips_in_a_pipeline(monkeypatch):
     pipe.add_component("llm", gen)
     restored = Pipeline.loads(pipe.dumps()).get_component("llm")
     assert isinstance(restored, MartLLMChatGenerator)
-    assert restored.model == "anthropic/claude-haiku-4.5"
+    assert restored.model == "z-ai/glm-5.3-flash"
     assert restored.api_base_url == "https://api.martllm.com/v1"
     assert restored.generation_kwargs == {"max_tokens": 8}
 

@@ -1,33 +1,35 @@
-# UberLLM installer for Claude Code — https://uberllm.dev
+# MartLLM installer for Claude Code — https://martllm.com
 #
-#   irm https://uberllm.dev/install/claude-code.ps1 | iex
+#   irm https://martllm.com/install/claude-code.ps1 | iex
 #
 # Writes the gateway variables into %USERPROFILE%\.claude\settings.json, which
 # is where Claude Code looks before its first-run setup.
 #Requires -Version 5.1
 $ErrorActionPreference = 'Stop'
 
-$ApiBase = 'https://api.uberllm.dev'
-$Site    = 'https://uberllm.dev'
+$ApiBase = 'https://api.martllm.com'
+$Site    = 'https://martllm.com'
 $Key     = ''
-$Model   = ''
-$Haiku   = ''
+$Model   = 'z-ai/glm-5.2'
+$Haiku   = 'z-ai/glm-4.7-flash'
 
-if ($env:UBERLLM_API_KEY) { $Key = $env:UBERLLM_API_KEY }
+if ($env:MARTLLM_API_KEY) { $Key = $env:MARTLLM_API_KEY } elseif ($env:UBERLLM_API_KEY) { $Key = $env:UBERLLM_API_KEY }
 
 $ConfigDir = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.claude' }
 $SettingsPath = Join-Path $ConfigDir 'settings.json'
 
 Write-Host ''
-Write-Host '  UberLLM -> Claude Code' -ForegroundColor Cyan
+Write-Host '  MartLLM -> Claude Code' -ForegroundColor Cyan
 
 # --- Link this machine when no key was baked into the download ---------------
 if (-not $Key) {
-  $body = @{ client_name = $env:COMPUTERNAME; client_platform = 'windows' } | ConvertTo-Json
+  $link = @{ client_name = $env:COMPUTERNAME; client_platform = 'windows' }
+  if ($env:CLAUDECODE) { $link.via = 'claude-code' }   # run from a Claude Code session
+  $body = $link | ConvertTo-Json
   $start = Invoke-RestMethod -Method Post -Uri "$ApiBase/api/v1/cli/link/start" -ContentType 'application/json' -Body $body
 
   Write-Host ''
-  Write-Host '  Connect Claude Code to your UberLLM account - open this link, sign in, press Connect:'
+  Write-Host '  Connect Claude Code to your MartLLM account - open this link, sign in, press Connect:'
   Write-Host ''
   Write-Host "    $($start.verification_url)" -ForegroundColor White
   Write-Host ''
@@ -78,7 +80,9 @@ foreach ($pair in @(
   @('ANTHROPIC_MODEL', $Model),
   @('ANTHROPIC_DEFAULT_OPUS_MODEL', $Model),
   @('ANTHROPIC_DEFAULT_SONNET_MODEL', $Model),
-  @('ANTHROPIC_DEFAULT_HAIKU_MODEL', $Haiku)
+  @('ANTHROPIC_DEFAULT_FABLE_MODEL', $Model),
+  @('ANTHROPIC_DEFAULT_HAIKU_MODEL', $Haiku),
+  @('CLAUDE_CODE_SUBAGENT_MODEL', $Model)
 )) {
   if ($pair[1]) { $envBlock[$pair[0]] = $pair[1] } else { $envBlock.Remove($pair[0]) | Out-Null }
 }
@@ -89,7 +93,7 @@ Write-Host "  Configured Claude Code." -ForegroundColor Green
 
 # --- Prove it works before declaring success --------------------------------
 try {
-  $verify = @{ model = 'claude-haiku-4-5'; max_tokens = 1; messages = @(@{ role = 'user'; content = '.' }) } | ConvertTo-Json -Depth 5
+  $verify = @{ model = $Haiku; max_tokens = 1; messages = @(@{ role = 'user'; content = '.' }) } | ConvertTo-Json -Depth 5
   Invoke-RestMethod -Method Post -Uri "$ApiBase/v1/messages" `
     -Headers @{ 'Authorization' = "Bearer $Key"; 'anthropic-version' = '2023-06-01' } `
     -ContentType 'application/json' -Body $verify | Out-Null
@@ -103,5 +107,5 @@ if ($env:ANTHROPIC_API_KEY) {
 }
 
 Write-Host ''
-Write-Host "  Done. Restart Claude Code (quit it, then run 'claude') - it now runs on UberLLM."
+Write-Host "  Done. Restart Claude Code (quit it, then run 'claude') - it now runs on MartLLM."
 Write-Host ''

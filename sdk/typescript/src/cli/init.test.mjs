@@ -151,7 +151,17 @@ test('writes every tool, is idempotent, and undo restores every byte', async () 
   const claude = JSON.parse(s.read('.claude/settings.json'));
   assert.deepEqual(claude, {
     hooks: { Stop: [] },
-    env: { FOO: '1', ANTHROPIC_BASE_URL: 'https://api.martllm.com', CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY: '1' },
+    env: {
+      FOO: '1',
+      ANTHROPIC_MODEL: 'deepseek/deepseek-v4.1-flash',
+      ANTHROPIC_DEFAULT_OPUS_MODEL: 'deepseek/deepseek-v4.1-flash',
+      ANTHROPIC_DEFAULT_SONNET_MODEL: 'deepseek/deepseek-v4.1-flash',
+      ANTHROPIC_DEFAULT_FABLE_MODEL: 'deepseek/deepseek-v4.1-flash',
+      ANTHROPIC_DEFAULT_HAIKU_MODEL: 'z-ai/glm-5.3',
+      CLAUDE_CODE_SUBAGENT_MODEL: 'deepseek/deepseek-v4.1-flash',
+      ANTHROPIC_BASE_URL: 'https://api.martllm.com',
+      CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY: '1',
+    },
     apiKeyHelper: `cat "${s.at('.uberllm/key')}"`,
   });
 
@@ -350,10 +360,12 @@ test('browser approval: start, poll until approved, save the key', async () => {
 
   const denied = sandbox();
   denied.io.platform = 'test';
-  denied.io.fetch = async (url) =>
-    url.endsWith('/start')
-      ? new Response(JSON.stringify({ link_code: 'A', device_code: 'd', verification_url: 'https://uberllm.dev/cli/link?code=A' }), { status: 201 })
-      : new Response(JSON.stringify({ status: 'denied' }));
+  const deniedCatalog = denied.io.fetch;
+  denied.io.fetch = async (url, init) => {
+    if (url.endsWith('/start')) return new Response(JSON.stringify({ link_code: 'A', device_code: 'd', verification_url: 'https://uberllm.dev/cli/link?code=A' }), { status: 201 });
+    if (url.endsWith('/poll')) return new Response(JSON.stringify({ status: 'denied' }));
+    return deniedCatalog(url, init);
+  };
   await assert.rejects(run(['--tool', 'claude-code'], denied.io), /denied/);
   assert.deepEqual(tree(denied.home), {});
 });
@@ -402,6 +414,11 @@ test('key order: --key, the saved file, the environment; --relink asks the brows
   const start = s.calls.find((c) => c.url.endsWith('/cli/link/start'));
   assert.match(JSON.parse(start.init.body).client_name, /^(martllm|uberllm) init \(/);
   assert.equal(s.read('.uberllm/key'), 'ull_FROMBROWSER');
+  // A mart_ key is one of ours too, from the browser and from --key.
+  link(s, 'mart_FROMBROWSER');
+  await run(['--tool', 'codex', '--relink'], s.io);
+  assert.equal(s.read('.uberllm/key'), 'mart_FROMBROWSER');
+  assert.equal(parseArgs(['--key', 'mart_abc123']).key, 'mart_abc123');
   // With no saved key the variable is used, and no browser.
   const t = sandbox();
   t.io.env.UBERLLM_API_KEY = KEY;
@@ -414,7 +431,7 @@ test('a model id or key with characters that could break a config file is refuse
   assert.throws(() => parseArgs(['--model', 'x\nextra-key: 1']), /not a model id/);
   assert.throws(() => parseArgs(['--model', 'a b']), /not a model id/);
   assert.throws(() => parseArgs(['--key', 'ull_a b"$(id)']), /does not look like a MartLLM key/);
-  assert.equal(parseArgs(['--model', 'anthropic/claude-sonnet-5.5:thinking']).model, 'anthropic/claude-sonnet-5.5:thinking');
+  assert.equal(parseArgs(['--model', 'z-ai/glm-5.3:thinking']).model, 'z-ai/glm-5.3:thinking');
   // The catalog being unreachable does not let one through, and nothing is written.
   const s = sandbox();
   s.io.fetch = async () => new Response('{}', { status: 503 });

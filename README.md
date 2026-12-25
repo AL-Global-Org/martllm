@@ -40,7 +40,6 @@ More price comparisons, each with the providers' own prices and the date they
 were checked:
 
 - [Cheapest DeepSeek V4 API](https://martllm.com/cheapest-deepseek-api)
-- [Cheapest Claude API](https://martllm.com/cheapest-claude-api)
 - [Cheapest Gemini API](https://martllm.com/cheapest-gemini-api)
 - [Cheapest Kimi API](https://martllm.com/cheapest-kimi-api) and [GLM API](https://martllm.com/cheapest-glm-api)
 - [Cheapest Seedance API](https://martllm.com/cheapest-seedance-api) and [video API prices by provider](https://martllm.com/video-api-pricing)
@@ -202,7 +201,7 @@ from anthropic import Anthropic
 
 client = Anthropic(base_url="https://api.martllm.com", api_key="ull_...")
 m = client.messages.create(
-    model="anthropic/claude-haiku-4.5",
+    model="z-ai/glm-5.3-flash",
     max_tokens=100,
     messages=[{"role": "user", "content": "Say hello in five words."}],
 )
@@ -263,6 +262,12 @@ Streaming, tool calls and images: <https://martllm.com/docs/ai-sdk>
      "apiKeyHelper": "cat ~/.uberllm/key",
      "env": {
        "ANTHROPIC_BASE_URL": "https://api.martllm.com",
+       "ANTHROPIC_MODEL": "z-ai/glm-5.3",
+       "ANTHROPIC_DEFAULT_OPUS_MODEL": "z-ai/glm-5.3",
+       "ANTHROPIC_DEFAULT_SONNET_MODEL": "z-ai/glm-5.3",
+       "ANTHROPIC_DEFAULT_FABLE_MODEL": "z-ai/glm-5.3",
+       "ANTHROPIC_DEFAULT_HAIKU_MODEL": "deepseek/deepseek-v4.1-flash",
+       "CLAUDE_CODE_SUBAGENT_MODEL": "z-ai/glm-5.3",
        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1"
      }
    }
@@ -273,7 +278,7 @@ Streaming, tool calls and images: <https://martllm.com/docs/ai-sdk>
 [`install/claude-code.sh`](install/claude-code.sh) (macOS, Linux) and
 [`install/claude-code.ps1`](install/claude-code.ps1) (Windows) are byte-for-byte
 the files served at `https://martllm.com/install/`. They sign you in through
-the browser, save the key to a mode-600 file, merge `ANTHROPIC_BASE_URL` and an
+the browser, save the key to a mode-600 file, merge `ANTHROPIC_BASE_URL`, the models and an
 `apiKeyHelper` into your Claude Code settings (backing the file up first), and
 make one test request. `--uninstall` reverts it.
 
@@ -288,8 +293,8 @@ sh claude-code.sh              # add --project for this project only
 
 | File | SHA-256 |
 |---|---|
-| `claude-code.sh` | `f5aa1c4610992d8f4ecc1b1cd777bc731c5fad9da6a38cac46989834b194d66c` |
-| `claude-code.ps1` | `60d631b48e60a2e3f17e5eee19136d47a255f143627986e86b6ceb379858a3b9` |
+| `claude-code.sh` | `bf2a896ca733c0340b84744da22e5a08254c4eee414dcd53ad5e7eeb6c18d05c` |
+| `claude-code.ps1` | `8c79b60bdb17a8bc94d28abf6f618622e137f3ef10270b2d7d592e51d2cf7e00` |
 
 If the file you downloaded does not match the sum above, do not run it, and
 tell us at support@uberllm.dev.

@@ -15,7 +15,7 @@ client = Anthropic(
     base_url="https://api.uberllm.dev",
     api_key=os.environ["UBERLLM_API_KEY"],
 )
-MODEL = os.environ.get("UBERLLM_MODEL", "anthropic/claude-haiku-4.5")
+MODEL = os.environ.get("UBERLLM_MODEL", "z-ai/glm-5.3-flash")
 
 # 1. One reply
 msg = client.messages.create(

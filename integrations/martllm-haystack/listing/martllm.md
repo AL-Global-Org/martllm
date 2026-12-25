@@ -23,7 +23,7 @@ toc: true
 
 ## Overview
 
-[MartLLM](https://martllm.com) is a marketplace where third-party providers serve chat models behind one OpenAI-compatible API (`https://api.martllm.com/v1`). It is not the first-party API of any model maker. Model ids are provider-prefixed, for example `deepseek/deepseek-v4.1-flash` or `anthropic/claude-haiku-4.5`. The full list, with context windows and which models take tools or pictures, is at `GET https://api.martllm.com/v1/models`.
+[MartLLM](https://martllm.com) is a marketplace where third-party providers serve chat models behind one OpenAI-compatible API (`https://api.martllm.com/v1`). It is not the first-party API of any model maker. Model ids are provider-prefixed, for example `deepseek/deepseek-v4.1-flash` or `z-ai/glm-5.3-flash`. The full list, with context windows and which models take tools or pictures, is at `GET https://api.martllm.com/v1/models`.
 
 `MartLLMChatGenerator` extends Haystack's `OpenAIChatGenerator`. It sets the MartLLM endpoint and reads the key from `MARTLLM_API_KEY`, so streaming callbacks, tools and `generation_kwargs` work the same way, and the component can be saved and loaded inside a `Pipeline`. Tool schemas are sent non-strict by default, because a model can be served by several providers and not all of them accept strict schemas.
 
@@ -56,7 +56,7 @@ from haystack_integrations.components.generators.martllm import MartLLMChatGener
 
 pipe = Pipeline()
 pipe.add_component("prompt", ChatPromptBuilder())
-pipe.add_component("llm", MartLLMChatGenerator(model="anthropic/claude-haiku-4.5", streaming_callback=print_streaming_chunk))
+pipe.add_component("llm", MartLLMChatGenerator(model="z-ai/glm-5.3-flash", streaming_callback=print_streaming_chunk))
 pipe.connect("prompt.prompt", "llm.messages")
 
 pipe.run({"prompt": {"template": [ChatMessage.from_user("Explain {{topic}} in two sentences.")], "template_variables": {"topic": "RAG"}}})

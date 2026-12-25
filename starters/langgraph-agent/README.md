@@ -5,7 +5,7 @@
 A [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) agent:
 the model calls tools in a loop until it can answer. It has two tools, a live
 model-price lookup and a multiplier, so it can answer "what would 3 million
-output tokens of GPT-5.5 cost?". [MartLLM](https://martllm.com) is the model
+output tokens of GLM 5.3 cost?". [MartLLM](https://martllm.com) is the model
 provider, through LangChain's `ChatOpenAI` with `base_url` set.
 
 ## Quick start
@@ -28,7 +28,7 @@ provider, through LangChain's `ChatOpenAI` with `base_url` set.
 3. Ask it something:
 
    ```sh
-   python agent.py "What would 3 million output tokens of openai/gpt-5.5 cost?"
+   python agent.py "What would 3 million output tokens of z-ai/glm-5.3 cost?"
    ```
 
 Tool calls are printed as they were made, then the answer.

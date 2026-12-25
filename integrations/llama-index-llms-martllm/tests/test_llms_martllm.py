@@ -11,8 +11,8 @@ def test_llm_class():
 
 def test_initialization(monkeypatch):
     monkeypatch.delenv("MARTLLM_API_BASE", raising=False)
-    llm = MartLLM(model="anthropic/claude-haiku-4.5", api_key="test_key")
-    assert llm.model == "anthropic/claude-haiku-4.5"
+    llm = MartLLM(model="z-ai/glm-5.3-flash", api_key="test_key")
+    assert llm.model == "z-ai/glm-5.3-flash"
     assert llm.api_key == "test_key"
     assert llm.api_base == "https://api.martllm.com/v1"
     assert llm.metadata.is_chat_model
@@ -21,7 +21,7 @@ def test_initialization(monkeypatch):
 def test_key_from_env(monkeypatch):
     monkeypatch.setenv("MARTLLM_API_KEY", "env_key")
     assert MartLLM().api_key == "env_key"
-    assert MartLLM().model == "openai/gpt-4.1-mini"
+    assert MartLLM().model == "deepseek/deepseek-v4.1-flash"
 
 
 def test_missing_key_raises(monkeypatch):

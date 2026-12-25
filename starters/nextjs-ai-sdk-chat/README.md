@@ -29,7 +29,7 @@ A streaming chat app: Next.js App Router, the Vercel AI SDK (`useChat` +
    npm run dev
    ```
 
-Ask "What does GPT-5.5 cost per million tokens?" to see the tool run.
+Ask "What does GLM 5.3 cost per million tokens?" to see the tool run.
 
 ## What is in it
 

@@ -13,7 +13,7 @@ export default function Chat() {
   return (
     <main>
       {messages.length === 0 && (
-        <p className="hint">Ask anything. Try: &ldquo;What does GPT-5.5 cost per million tokens?&rdquo;</p>
+        <p className="hint">Ask anything. Try: &ldquo;What does GLM 5.3 cost per million tokens?&rdquo;</p>
       )}
 
       {messages.map((message) => (

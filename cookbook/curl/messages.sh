@@ -8,7 +8,7 @@ curl -sS https://api.uberllm.dev/v1/messages \
   -H "anthropic-version: 2023-06-01" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "anthropic/claude-haiku-4.5",
+    "model": "z-ai/glm-5.3-flash",
     "max_tokens": 256,
     "messages": [{"role": "user", "content": "Say hello in one sentence."}]
   }'

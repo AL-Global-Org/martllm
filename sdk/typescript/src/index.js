@@ -19,7 +19,7 @@ export class MartLLM {
   async completions(body) {
     const r = await fetch(`${this.#baseUrl}/chat/completions`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${this.#apiKey}`, 'user-agent': 'martllm-js/0.2.1' },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${this.#apiKey}`, 'user-agent': 'martllm-js/0.2.2' },
       body: JSON.stringify(body),
     });
     if (!r.ok) throw new Error(`MartLLM ${r.status}: ${await r.text()}`);
@@ -34,7 +34,7 @@ export class MartLLM {
 
   /** List available models. */
   async models() {
-    const r = await fetch(`${this.#baseUrl}/models`, { headers: { authorization: `Bearer ${this.#apiKey}`, 'user-agent': 'martllm-js/0.2.1' } });
+    const r = await fetch(`${this.#baseUrl}/models`, { headers: { authorization: `Bearer ${this.#apiKey}`, 'user-agent': 'martllm-js/0.2.2' } });
     if (!r.ok) throw new Error(`MartLLM ${r.status}: ${await r.text()}`);
     return r.json();
   }

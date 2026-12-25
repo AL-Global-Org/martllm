@@ -1,6 +1,6 @@
 """A LangGraph agent on UberLLM: the model calls tools in a loop until it can answer.
 
-    python agent.py "What would 3 million output tokens of openai/gpt-5.5 cost?"
+    python agent.py "What would 3 million output tokens of z-ai/glm-5.3 cost?"
 
 The graph is the standard LangGraph agent loop (model -> tools -> model):
 https://docs.langchain.com/oss/python/langgraph/quickstart
@@ -37,7 +37,7 @@ def model_price(model: str) -> dict:
     """Look up the current price of an AI model on UberLLM, in US dollars (text models: per 1M tokens).
 
     Args:
-        model: The model id as "maker/name", for example "openai/gpt-5.5".
+        model: The model id as "maker/name", for example "z-ai/glm-5.3".
     """
     # UberLLM's public price list; no key needed. It is the price the model's
     # page and the README badge show: https://uberllm.dev/docs/price-api
@@ -93,7 +93,7 @@ def main() -> None:
     load_dotenv()  # reads .env when there is one
     if not os.environ.get("UBERLLM_API_KEY"):
         sys.exit("Set UBERLLM_API_KEY first (copy .env.example to .env). Create a key at https://uberllm.dev/dashboard/keys")
-    question = " ".join(sys.argv[1:]).strip() or "What would 3 million output tokens of openai/gpt-5.5 cost?"
+    question = " ".join(sys.argv[1:]).strip() or "What would 3 million output tokens of z-ai/glm-5.3 cost?"
 
     agent = build_agent(make_llm())
     result = agent.invoke({"messages": [HumanMessage(question)]})

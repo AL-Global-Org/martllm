@@ -34,7 +34,7 @@ Options
                      for tools that have a per-project config
   --model <id>       model to set as the default (default: the first coding
                      model taking requests now; ids on ${SITE}/models)
-  --key <key>        use this ull_ key and skip the browser. Without it: the key
+  --key <key>        use this MartLLM key and skip the browser. Without it: the key
                      already saved, then MARTLLM_API_KEY or UBERLLM_API_KEY,
                      then the browser
   --relink           get a new key in the browser even if one is saved or set
@@ -88,8 +88,8 @@ export function parseArgs(argv) {
   return o;
 }
 const MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:\/-]*$/;
-const KEY_SHAPE = /^ull_[A-Za-z0-9_-]+$/;
-const NOT_A_KEY = 'That does not look like a MartLLM key (ull_ followed by letters and digits).';
+const KEY_SHAPE = /^(?:ull|mart)_[A-Za-z0-9_-]+$/;
+const NOT_A_KEY = 'That does not look like a MartLLM key (ull_ or mart_ followed by letters and digits).';
 
 // ── small I/O helpers ───────────────────────────────────────────────────────
 
@@ -385,7 +385,7 @@ export async function run(argv, overrides = {}) {
     }
   }
   Object.assign(ctx, { key: key || 'ull_your_key', keyHint: key ? `saved in ${ctx.keyFile}` : `from ${SITE}/dashboard/keys`, models });
-  const mask = (s) => (key ? s.split(key).join('ull_…') : s);
+  const mask = (s) => (key ? s.split(key).join(`${key.split('_')[0]}_…`) : s);
   if (models && writers.some((t) => t.needsModels)) io.log(`  Model: ${models.code}`);
 
   const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);

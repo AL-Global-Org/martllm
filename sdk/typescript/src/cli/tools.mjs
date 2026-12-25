@@ -20,10 +20,7 @@ export const CODING = [
   'moonshotai/kimi-k3',
   'deepseek/deepseek-v4.1-flash',
   'z-ai/glm-5.3',
-  'anthropic/claude-sonnet-5.5',
   'qwen/qwen3-coder',
-  'openai/gpt-5.5',
-  'anthropic/claude-opus-5.5',
   'deepseek/deepseek-v4-pro',
   'minimax/minimax-m3',
 ];
@@ -176,15 +173,19 @@ const keySteps = (c) => [`Make a key at ${SITE}/dashboard/keys (init saved yours
 // Claude Code — same result as the shell installer (web/lib/install-script.ts):
 // the settings file gets the gateway address and an apiKeyHelper that reads the
 // mode-600 key file. https://code.claude.com/docs/en/llm-gateway-connect
-const CLAUDE_ENV = [
-  'ANTHROPIC_BASE_URL',
+// Every model slot is set: a slot left out asks for a Claude model, which MartLLM
+// does not sell (404).
+const CLAUDE_MODELS = [
   'ANTHROPIC_MODEL',
   'ANTHROPIC_DEFAULT_OPUS_MODEL',
   'ANTHROPIC_DEFAULT_SONNET_MODEL',
+  'ANTHROPIC_DEFAULT_FABLE_MODEL',
   'ANTHROPIC_DEFAULT_HAIKU_MODEL',
   'CLAUDE_CODE_SUBAGENT_MODEL',
-  'CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY',
 ];
+const CLAUDE_ENV = ['ANTHROPIC_BASE_URL', ...CLAUDE_MODELS, 'CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY'];
+/** Haiku is Claude Code's background model, so it gets the cheap one. */
+const claudeModels = (m) => Object.fromEntries(CLAUDE_MODELS.map((k) => [k, (k === 'ANTHROPIC_DEFAULT_HAIKU_MODEL' && m.cheap) || m.code]));
 const CLAUDE_OWNED = [...CLAUDE_ENV, 'ANTHROPIC_AUTH_TOKEN'];
 const claudeCode = {
   id: 'claude-code',
@@ -193,6 +194,7 @@ const claudeCode = {
   detect: (c) => onPath(c.env, c.platform, 'claude') || has(c.home, '.claude'),
   project: true,
   needsKey: true,
+  needsModels: true,
   files(c) {
     const file = c.project
       ? path.join(c.project, '.claude', 'settings.local.json')
@@ -201,6 +203,7 @@ const claudeCode = {
       ...keySteps(c),
       `Open ${file}.`,
       `Add "apiKeyHelper": "cat ${c.keyFile}" and, under "env", "ANTHROPIC_BASE_URL": "${c.apiBase}".`,
+      ...(c.models ? [`Under "env", also add ${Object.entries(claudeModels(c.models)).map(([k, v]) => `"${k}": "${v}"`).join(', ')}.`] : []),
     ];
     return [
       {
@@ -228,9 +231,8 @@ const claudeCode = {
           }
           const cfg = readConfig(text, file, steps);
           const env = obj(cfg.env);
-          // The native profile pins no model: Claude Code keeps asking for its own
-          // ids and the gateway maps them. Model pins from another profile go.
           for (const k of CLAUDE_ENV) delete env[k];
+          Object.assign(env, claudeModels(c.models));
           env.ANTHROPIC_BASE_URL = c.apiBase;
           env.CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY = '1';
           if (c.platform === 'win32') {
@@ -251,11 +253,15 @@ const claudeCode = {
           const back = (k) => (typeof was[k] === 'string' ? (env[k] = was[k]) : delete env[k]);
           // The two values init set go back to what they were (an address you
           // have pointed somewhere else since is yours).
-          if (env.ANTHROPIC_BASE_URL === c.apiBase) back('ANTHROPIC_BASE_URL');
+          if (env.ANTHROPIC_BASE_URL === c.apiBase) {
+            back('ANTHROPIC_BASE_URL');
+            // So do the models: a "maker/model" id only works at our address.
+            for (const k of CLAUDE_MODELS) if (String(env[k]).includes('/')) back(k);
+          }
           back('CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY');
           // The ones init took out come back unless you have set them again since.
           for (const k of CLAUDE_OWNED) {
-            if (k in env && !(k === 'ANTHROPIC_AUTH_TOKEN' && String(env[k]).startsWith('ull_'))) continue;
+            if (k in env && !(k === 'ANTHROPIC_AUTH_TOKEN' && /^(?:ull|mart)_/.test(env[k]))) continue;
             back(k);
           }
           if (Object.keys(env).length) cfg.env = env;

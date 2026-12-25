@@ -16,7 +16,7 @@ class MartLLMChatGenerator(OpenAIChatGenerator):
 
     MartLLM is a marketplace where third-party providers serve models behind one
     OpenAI-compatible API. It is not the first-party API of any model maker. Model ids are
-    provider-prefixed (for example `openai/gpt-4.1-mini`); the full list is at
+    provider-prefixed (for example `deepseek/deepseek-v4.1-flash`); the full list is at
     `GET https://api.martllm.com/v1/models`.
 
     This class extends Haystack's `OpenAIChatGenerator`: it sets `api_base_url` to the MartLLM
@@ -27,7 +27,7 @@ class MartLLMChatGenerator(OpenAIChatGenerator):
         self,
         *,
         api_key: Secret = Secret.from_env_var("MARTLLM_API_KEY"),
-        model: str = "openai/gpt-4.1-mini",
+        model: str = "deepseek/deepseek-v4.1-flash",
         streaming_callback: StreamingCallbackT | None = None,
         generation_kwargs: dict[str, Any] | None = None,
         timeout: int | None = None,

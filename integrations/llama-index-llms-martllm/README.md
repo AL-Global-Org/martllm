@@ -2,7 +2,7 @@
 
 [MartLLM](https://martllm.com/docs/quickstart) is a marketplace where third-party providers serve
 models behind one OpenAI-compatible API (`https://api.martllm.com/v1`). It is not the first-party
-API of any model maker. Model ids are provider-prefixed, for example `openai/gpt-4.1-mini`; the
+API of any model maker. Model ids are provider-prefixed, for example `deepseek/deepseek-v4.1-flash`; the
 full list is at `GET https://api.martllm.com/v1/models`.
 
 ## Install
@@ -19,7 +19,7 @@ Set `MARTLLM_API_KEY`, or pass `api_key`.
 from llama_index.core.llms import ChatMessage
 from llama_index.llms.martllm import MartLLM
 
-llm = MartLLM(model="openai/gpt-4.1-mini")
+llm = MartLLM(model="deepseek/deepseek-v4.1-flash")
 
 print(llm.complete("Hello World!"))
 

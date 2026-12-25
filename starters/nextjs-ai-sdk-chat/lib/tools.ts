@@ -12,7 +12,7 @@ export const tools = {
     description:
       'Look up the current price of an AI model on UberLLM, in US dollars ' +
       '(text models: per 1M input and output tokens). ' +
-      'Takes a model id such as "openai/gpt-5.5" or "deepseek/deepseek-v4-flash".',
+      'Takes a model id such as "z-ai/glm-5.3" or "deepseek/deepseek-v4-flash".',
     inputSchema: z.object({ model: z.string().min(1).max(200).describe('The model id, as "maker/name"') }),
     execute: async ({ model }) => {
       // The id goes in the query string, so it cannot change the path that is called.

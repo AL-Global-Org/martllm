@@ -4,7 +4,7 @@ A [Haystack](https://haystack.deepset.ai) chat generator for [MartLLM](https://m
 
 MartLLM is a marketplace where third-party providers serve models behind one OpenAI-compatible API
 (`https://api.martllm.com/v1`). It is not the first-party API of any model maker. Model ids are
-provider-prefixed, for example `openai/gpt-4.1-mini`; the full list is at
+provider-prefixed, for example `deepseek/deepseek-v4.1-flash`; the full list is at
 `GET https://api.martllm.com/v1/models`.
 
 ## Install
@@ -21,7 +21,7 @@ Set `MARTLLM_API_KEY`.
 from haystack.dataclasses import ChatMessage
 from haystack_integrations.components.generators.martllm import MartLLMChatGenerator
 
-llm = MartLLMChatGenerator(model="openai/gpt-4.1-mini")
+llm = MartLLMChatGenerator(model="deepseek/deepseek-v4.1-flash")
 print(llm.run([ChatMessage.from_user("What is Haystack?")])["replies"][0].text)
 ```
 

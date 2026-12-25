@@ -31,7 +31,7 @@ provider, as a custom OpenAI-compatible endpoint.
 3. Name the models to compare:
 
    ```sh
-   python crew.py openai/gpt-5.5 anthropic/claude-sonnet-5.5
+   python crew.py z-ai/glm-5.3 google/gemini-3.8-flash
    ```
 
 ## What is in it

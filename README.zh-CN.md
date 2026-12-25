@@ -34,7 +34,7 @@ MartLLM 为 2026 年 12 月 5 日的实时市场价。两边都不含银行卡�
 更多价格对比（每页都列出各家自己的价格和核对日期）：
 
 - [最低价 DeepSeek API](https://martllm.com/zh/cheapest-deepseek-api) · [DeepSeek API 价格](https://martllm.com/zh/answers/deepseek-api-pricing) · [DeepSeek API Key 怎么获取](https://martllm.com/zh/answers/deepseek-api-key)
-- [最低价 Gemini API](https://martllm.com/zh/cheapest-gemini-api) · [最低价 GPT API](https://martllm.com/zh/cheapest-gpt-api) · [最低价 Qwen API](https://martllm.com/zh/cheapest-qwen-api)
+- [最低价 Gemini API](https://martllm.com/zh/cheapest-gemini-api) · [最低价 Qwen API](https://martllm.com/zh/cheapest-qwen-api)
 - [最低价 Kimi API](https://martllm.com/zh/cheapest-kimi-api) · [最低价 Grok API](https://martllm.com/zh/cheapest-grok-api)
 - [最低价 Seedance API](https://martllm.com/zh/cheapest-seedance-api) · [最低价 Kling API](https://martllm.com/zh/cheapest-kling-api) · [视频 API 价格](https://martllm.com/zh/video-api-pricing)
 - [OpenRouter 替代方案](https://martllm.com/zh/openrouter-alternative) · [一个 API 调用文本、图片、视频](https://martllm.com/zh/one-api-for-text-image-video)

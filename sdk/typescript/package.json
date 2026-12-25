@@ -1,6 +1,6 @@
 {
   "name": "martllm-source",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Source and tests of the npm package \"martllm\" (published from ../martllm, which copies src/ on pack). Not published itself; the old npm name \"uberllm\" is the shim in ../uberllm.",
   "license": "MIT",
   "type": "module",
