@@ -53,7 +53,7 @@ copy-paste setup for SDKs and MCP clients.
 ## Get a key
 
 Sign in at <https://martllm.com> with your email (a code is sent, no password),
-add credit, and create a key in **Dashboard → Keys**. Keys start with `ull_`.
+add credit, and create a key in **Dashboard → Keys**. Keys start with `mart_` (keys made before 17 December 2026 start with `ull_` and still work).
 
 ## Install in your coding agent
 
@@ -63,7 +63,7 @@ Each one adds MartLLM's hosted MCP server (`https://api.martllm.com/mcp`,
 Streamable HTTP) and/or the `uberllm` skill, which knows how to set MartLLM up,
 pick a model and make images and videos. Nothing to build or run locally: the
 server is hosted, and it authenticates with your key as
-`Authorization: Bearer ull_...`.
+`Authorization: Bearer mart_...`.
 
 MCP tools: `list_models`, `get_model`, `quote`, `generate_image`, `edit_image`,
 `start_video`, `get_job`, `wait_job`, `balance`. A tool call is billed exactly
@@ -85,7 +85,7 @@ your system's credential store. Set or change it later with
 ```sh
 codex plugin marketplace add al-global-tech/martllm
 codex plugin add uberllm@uberllm
-export UBERLLM_API_KEY=ull_...   # the MCP server reads the key from here
+export UBERLLM_API_KEY=mart_...   # the MCP server reads the key from here
 ```
 
 **Gemini CLI extension** (MCP server + skill):
@@ -96,7 +96,7 @@ gemini extensions install https://github.com/al-global-tech/martllm
 
 Gemini CLI asks for your API key on install and keeps it in your system
 keychain (change it with `gemini extensions config uberllm`). If you skip it,
-`export UBERLLM_API_KEY=ull_...` before starting `gemini` works too.
+`export UBERLLM_API_KEY=mart_...` before starting `gemini` works too.
 
 **Skill only** (Claude Code, Codex, Cursor, OpenCode and other agents that read
 Agent Skills), via [skills.sh](https://skills.sh):
@@ -108,7 +108,7 @@ npx skills add al-global-tech/martllm
 **MCP server only, Claude Code:**
 
 ```sh
-claude mcp add --transport http uberllm https://api.martllm.com/mcp --header "Authorization: Bearer ull_..."
+claude mcp add --transport http uberllm https://api.martllm.com/mcp --header "Authorization: Bearer mart_..."
 ```
 
 **Cursor** (`~/.cursor/mcp.json`) and other clients that take a URL:
@@ -118,7 +118,7 @@ claude mcp add --transport http uberllm https://api.martllm.com/mcp --header "Au
   "mcpServers": {
     "uberllm": {
       "url": "https://api.martllm.com/mcp",
-      "headers": { "Authorization": "Bearer ull_..." }
+      "headers": { "Authorization": "Bearer mart_..." }
     }
   }
 }
@@ -135,7 +135,7 @@ instructions for Cline and other agents: [`llms-install.md`](llms-install.md).
     "uberllm": {
       "type": "streamableHttp",
       "url": "https://api.martllm.com/mcp",
-      "headers": { "Authorization": "Bearer ull_..." },
+      "headers": { "Authorization": "Bearer mart_..." },
       "disabled": false
     }
   }
@@ -147,7 +147,7 @@ instructions for Cline and other agents: [`llms-install.md`](llms-install.md).
 ```json
 {
   "inputs": [
-    { "type": "promptString", "id": "uberllm-key", "description": "MartLLM API key (ull_...)", "password": true }
+    { "type": "promptString", "id": "uberllm-key", "description": "MartLLM API key (mart_...)", "password": true }
   ],
   "servers": {
     "uberllm": {
@@ -172,21 +172,21 @@ Guide: [Claude app](https://martllm.com/docs/claude-app?ref=github:martllm).
     "uberllm": {
       "command": "npx",
       "args": ["-y", "mcp-remote", "https://api.martllm.com/mcp", "--header", "Authorization:${UBERLLM_AUTH}"],
-      "env": { "UBERLLM_AUTH": "Bearer ull_..." }
+      "env": { "UBERLLM_AUTH": "Bearer mart_..." }
     }
   }
 }
 ```
 
-The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=dev.uberllm)
-as `dev.uberllm/mcp` ([`server.json`](server.json)).
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=com.martllm)
+as `com.martllm/mcp` ([`server.json`](server.json)).
 
 ## OpenAI SDK
 
 ```python
 from openai import OpenAI
 
-client = OpenAI(base_url="https://api.martllm.com/v1", api_key="ull_...")
+client = OpenAI(base_url="https://api.martllm.com/v1", api_key="mart_...")
 r = client.chat.completions.create(
     model="deepseek/deepseek-v4-flash",
     messages=[{"role": "user", "content": "Say hello in five words."}],
@@ -199,7 +199,7 @@ print(r.choices[0].message.content)
 ```python
 from anthropic import Anthropic
 
-client = Anthropic(base_url="https://api.martllm.com", api_key="ull_...")
+client = Anthropic(base_url="https://api.martllm.com", api_key="mart_...")
 m = client.messages.create(
     model="z-ai/glm-5.3-flash",
     max_tokens=100,
@@ -251,7 +251,7 @@ Streaming, tool calls and images: <https://martllm.com/docs/ai-sdk>
 
    ```sh
    mkdir -p ~/.uberllm && chmod 700 ~/.uberllm
-   printf '%s\n' 'ull_your_key' > ~/.uberllm/key && chmod 600 ~/.uberllm/key
+   printf '%s\n' 'mart_your_key' > ~/.uberllm/key && chmod 600 ~/.uberllm/key
    ```
 
 3. Add this to `~/.claude/settings.json` (every project) or
