@@ -163,6 +163,23 @@ instructions for Cline and other agents: [`llms-install.md`](llms-install.md).
 paste `https://api.martllm.com/mcp/connect`, sign in and press Allow. Then ask Claude for a video or a picture.
 Guide: [Claude app](https://martllm.com/docs/claude-app?ref=github:martllm).
 
+**Agent Foundation (a13n), sign in with OAuth (no key):** Add MartLLM from the
+[Agent Foundation integrations catalog](https://a13n.dev/integrations/#martllm),
+or use this Harness UI configuration:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-martllm
+name: MartLLM
+transport:
+  url: https://api.martllm.com/mcp/connect
+  oauth:
+    registration: dcr
+```
+
+Sign in through your browser when prompted to authorize via OAuth dynamic client registration.
+
 **Claude Desktop** (Settings → Developer → Edit Config), through
 [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
 
